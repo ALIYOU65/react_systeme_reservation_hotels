@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import axios from "axios";
+import api from "../utils/axiosConfig";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../utils/auth";
 import "./Accueil.css";
@@ -98,7 +98,7 @@ const Accueil = () => {
   /* CALCULER AVGNOTE POUR CHAQUE HÔTEL */
   const computeAvgNote = async (hotelId) => {
     try {
-      const res = await axios.get(`/api/hotels/${hotelId}/avis`);
+      const res = await api.get(`/hotels/${hotelId}/avis`);
       const validAvis = res.data.filter((a) => a.status === "approved");
       const avg =
         validAvis.length > 0
@@ -120,13 +120,13 @@ const Accueil = () => {
 
     try {
       const params = new URLSearchParams({ validated: true }).toString();
-      const response = await axios.get(`/api/hotels?${params}`);
+      const response = await api.get(`/hotels?${params}`);
       data = Array.isArray(response.data) ? response.data : response.data.hotels || [];
     } catch (e) {
       setError("API indisponible, utilisation des données simulées.");
       data = mockHotels;
     }
-
+    const BACKEND_URL = (import.meta.env.VITE_API_URL || "http://localhost:3000/api").replace(/\/api\/?$/, "");
     const mapped = data.map((hotel) => ({
       ...hotel,
       id: hotel._id,
@@ -139,7 +139,7 @@ const Accueil = () => {
         hotel.photos?.[0]?.images?.[0]?.url
           ? hotel.photos[0].images[0].url.startsWith("http")
             ? hotel.photos[0].images[0].url
-            : `http://localhost:3000${hotel.photos[0].images[0].url}`
+            : `${BACKEND_URL}${hotel.photos[0].images[0].url}`
           : "https://via.placeholder.com/300x200?text=Hôtel+Image",
     }));
 

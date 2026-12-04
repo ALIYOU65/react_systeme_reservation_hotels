@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import axios from 'axios';
+import api from '../utils/axiosConfig';
 import './HotelList.css';
 
 // Composant HotelCard INLINE
@@ -79,13 +79,20 @@ const HotelList = () => {
     { _id: "6", nom: "Beach Marseille", adresse: "Marseille", prix: 300, etoiles: 4, avgNote: 4.5, avis: [{note: 4}], photos: [{images: [{url: '/img6.jpg'}]}], validated: true },
     { _id: "7", nom: "Monaco Palace", adresse: "Monaco", prix: 700, etoiles: 5, avgNote: 4.9, avis: [{note: 5}], photos: [{images: [{url: '/img7.jpg'}]}], validated: true },
   ];
+  
+  const BACKEND_URL = (import.meta.env.VITE_API_URL || 'http://localhost:3000/api').replace(/\/api\/?$/, '');
+
+  const resolveImageUrl = (url) => {
+  if (!url) return "https://via.placeholder.com/300x180?text=Hôtel";
+  return url.startsWith('http') ? url : `${BACKEND_URL}${url}`;
+  };
 
   const fetchAllHotels = async () => {
     setLoading(true);
     setError('');
     try {
       const params = new URLSearchParams({ validated: true });
-      const response = await axios.get(`http://localhost:3000/api/hotels?${params}`);
+      const response = await api.get(`/hotels?${params}`);
       let data = Array.isArray(response.data) ? response.data : (response.data.hotels || []);
       data = data.filter(hotel => hotel.validated === true || hotel.validated === 'true');
       setAllHotels(data);
@@ -242,7 +249,7 @@ const HotelList = () => {
               <HotelCard
                 key={hotel._id}
                 id={hotel._id}
-                imageSrc={getAllImages(hotel.photos || [])[0]?.url || "https://via.placeholder.com/300x180?text=Hôtel"}
+                imageSrc={resolveImageUrl(getAllImages(hotel.photos || [])[0]?.url)}
                 title={hotel.nom || hotel.name || 'Hôtel Inconnu'}
                 location={hotel.adresse || hotel.location || 'Ville Inconnue'}
                 price={hotel.prix || hotel.price || 0}
