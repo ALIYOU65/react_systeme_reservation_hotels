@@ -5,7 +5,9 @@ import { useAuth } from '../utils/auth';                // Contexte global d'aut
 import { jwtDecode } from 'jwt-decode';                 // Pour décoder le token JWT côté client
 import './LoginRegister.css';
 
-const API_BASE_URL = 'http://localhost:3000/api/users';   // URL de base des routes auth (backend)
+const BACKEND_URL =
+import.meta.env.VITE_API_URL || 'https://node-systeme-reservation-hotels.onrender.com';
+const API_BASE_URL = `${BACKEND_URL.replace(/\/+$/, '')}/api/users`;   // URL de base des routes auth (backend)
 
 const LoginRegister = () => {
   const navigate = useNavigate();                         // Permet la redirection programmatique
