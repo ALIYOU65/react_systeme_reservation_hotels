@@ -126,7 +126,9 @@ const Accueil = () => {
       setError("API indisponible, utilisation des données simulées.");
       data = mockHotels;
     }
-    const BACKEND_URL = (import.meta.env.VITE_API_URL || "http://localhost:3000/api").replace(/\/api\/?$/, "");
+    const BACKEND_URL = (import.meta.env.VITE_API_URL || "http://localhost:3000/api")
+    .replace(/\/+$/, "")
+    .replace(/\/api$/, "");
     const mapped = data.map((hotel) => ({
       ...hotel,
       id: hotel._id,
