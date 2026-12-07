@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import api from '../utils/axiosConfig';
-import './MesReservations.css'; 
+import './MesReservations.css';
 
 const MesReservations = () => {
   const [reservations, setReservations] = useState([]);
@@ -21,26 +21,33 @@ const MesReservations = () => {
       navigate('/login');
       return;
     }
+
     const fetchReservations = async () => {
       try {
         const res = await api.get('/reservations');
-        
         const resasArray = res.data.reservations || [];
         setReservations(resasArray);
-        console.log('Réservations chargées (array):', resasArray);  
+        console.log('Réservations chargées (array):', resasArray);
         setLoading(false);
       } catch (err) {
         console.error('Erreur fetch réservations:', err);
         setError('Erreur chargement réservations');
-        setReservations([]);  // Fallback array vide pour éviter crash
+        setReservations([]);
         setLoading(false);
       }
     };
+
     fetchReservations();
   }, [token, navigate]);
 
   if (loading) return <div className="loading">Chargement réservations...</div>;
-  if (error) return <div className="error">{error} <button onClick={() => navigate('/dashboard-client')}>Retour</button></div>;
+  if (error) {
+    return (
+      <div className="error">
+        {error} <button onClick={() => navigate('/dashboard-client')}>Retour</button>
+      </div>
+    );
+  }
 
   return (
     <div className="mes-reservations-container">
@@ -50,49 +57,53 @@ const MesReservations = () => {
       </section>
       <div className="reservations-wrapper">
         {reservations.length === 0 ? (
-          <p>Aucune réservation trouvée. <button onClick={() => navigate('/hotels')}>Réserver maintenant</button></p>
+          <p>
+            Aucune réservation trouvée.{' '}
+            <button onClick={() => navigate('/hotels')}>Réserver maintenant</button>
+          </p>
         ) : (
           <div className="reservations-list">
-
             {reservations.map((resa) => {
-  // Extraction sécurisée de l'ID (cherche _id ou id)
-  const idPaiement = resa._id || resa.id;
-  const total = (resa.chambre?.prix_nuit || 0) * nuits(resa.date_debut, resa.date_fin);
+              const idPaiement = resa._id || resa.id;
+              const total = (resa.chambre?.prix_nuit || 0) * nuits(resa.date_debut, resa.date_fin);
+              const estPayee =
+                resa.statut === 'Payée' || resa.paiement?.status === 'succeeded';
 
-  return (
-    <div key={idPaiement || Math.random()} className="reservation-card">
-      <h3>{resa.chambre?.hotel?.nom || 'Hôtel'} - {resa.chambre?.type_chambre || 'Chambre'}</h3>
-      <p>
-        Dates : {new Date(resa.date_debut).toLocaleDateString()} au{' '}
-        {new Date(resa.date_fin).toLocaleDateString()} ({nuits(resa.date_debut, resa.date_fin)} nuits)
-      </p>
-      <p>Total : {total} €</p>
-      <p>Statut : {resa.statut}</p>
-      <p>Paiement : {resa.paiement?.status || 'En attente'}</p>
+              return (
+                <div key={idPaiement || Math.random()} className="reservation-card">
+                  <h3>
+                    {resa.chambre?.hotel?.nom || 'Hôtel'} -{' '}
+                    {resa.chambre?.type_chambre || 'Chambre'}
+                  </h3>
+                  <p>
+                    Dates : {new Date(resa.date_debut).toLocaleDateString()} au{' '}
+                    {new Date(resa.date_fin).toLocaleDateString()} (
+                    {nuits(resa.date_debut, resa.date_fin)} nuits)
+                  </p>
+                  <p>Total : {total} €</p>
+                  <p>Statut : {resa.statut}</p>
+                  <p>Paiement : {resa.paiement?.status || 'En attente'}</p>
 
-      {/* Bouton de paiement sécurisé */}
-      {idPaiement ? (
-        <button onClick={() => navigate(`/paiement/${idPaiement}`)}>
-          Payer si en attente
-        </button>
-      ) : (
-        <p style={{ color: 'red', fontSize: '0.9rem' }}>ID indisponible</p>
-      )}
-    </div>
-  );
-})}
-{
-
-}
-</div>
-  )}
-   </div>
+                  {!estPayee && (
+                    idPaiement ? (
+                      <button onClick={() => navigate(`/paiement/${idPaiement}`)}>
+                        Payer si en attente
+                      </button>
+                    ) : (
+                      <p style={{ color: 'red', fontSize: '0.9rem' }}>ID indisponible</p>
+                    )
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        )}
+      </div>
     </div>
   );
 };
 
 export default MesReservations;
-
 
 
 

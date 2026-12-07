@@ -1,12 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import api from '../utils/axiosConfig';
-import './MesFactures.css';  
+import './MesFactures.css';
 
 const MesFactures = () => {
   const [factures, setFactures] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [downloadingId, setDownloadingId] = useState(null);
   const navigate = useNavigate();
   const token = localStorage.getItem('token');
 
@@ -15,6 +16,7 @@ const MesFactures = () => {
       navigate('/login');
       return;
     }
+
     const fetchFactures = async () => {
       try {
         const res = await api.get('/reservations/factures');
@@ -26,23 +28,41 @@ const MesFactures = () => {
         setLoading(false);
       }
     };
+
     fetchFactures();
   }, [token, navigate]);
 
-  const handleDownload = (pdfUrl) => {
-  // Force le téléchargement direct du PDF
-  const link = document.createElement('a');
-  link.href = pdfUrl;
-  link.download = pdfUrl.split('/').pop(); // garde le vrai nom du fichier
-  link.target = '_blank';
-  link.rel = 'noopener noreferrer';
-  document.body.appendChild(link);
-  link.click();
-  document.body.removeChild(link);
-};
+  const handleDownload = async (facture) => {
+    try {
+      setDownloadingId(facture.id);
+      const res = await api.get(`/reservations/${facture.id}/facture/download`, {
+        responseType: 'blob',
+      });
+
+      const blobUrl = window.URL.createObjectURL(new Blob([res.data], { type: 'application/pdf' }));
+      const link = document.createElement('a');
+      link.href = blobUrl;
+      link.download = `facture_${facture.id}.pdf`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      window.URL.revokeObjectURL(blobUrl);
+    } catch (err) {
+      console.error('Erreur téléchargement facture:', err);
+      alert('Impossible de télécharger la facture pour le moment.');
+    } finally {
+      setDownloadingId(null);
+    }
+  };
 
   if (loading) return <div className="loading">Chargement factures...</div>;
-  if (error) return <div className="error">{error} <button onClick={() => navigate('/dashboard-client')}>Retour</button></div>;
+  if (error) {
+    return (
+      <div className="error">
+        {error} <button onClick={() => navigate('/dashboard-client')}>Retour</button>
+      </div>
+    );
+  }
 
   return (
     <div className="mes-factures-container">
@@ -52,17 +72,25 @@ const MesFactures = () => {
       </section>
       <div className="factures-wrapper">
         {factures.length === 0 ? (
-          <p>Aucune facture disponible. <button onClick={() => navigate('/mes-reservations')}>Voir mes réservations</button></p>
+          <p>
+            Aucune facture disponible.{' '}
+            <button onClick={() => navigate('/mes-reservations')}>Voir mes réservations</button>
+          </p>
         ) : (
           <div className="factures-list">
             {factures.map((facture) => (
               <div key={facture.id} className="facture-card">
-                <h3>{facture.hotel} - {facture.chambre}</h3>
+                <h3>
+                  {facture.hotel} - {facture.chambre}
+                </h3>
                 <p>Dates: {facture.dates}</p>
                 <p>Total: {facture.total} €</p>
                 <p>Paiement: {facture.datePaiement}</p>
-                <button onClick={() => handleDownload(facture.pdfUrl)}>
-                  Télécharger PDF
+                <button
+                  onClick={() => handleDownload(facture)}
+                  disabled={downloadingId === facture.id}
+                >
+                  {downloadingId === facture.id ? 'Téléchargement...' : 'Télécharger PDF'}
                 </button>
               </div>
             ))}
