@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
-import axios from 'axios';
+import api from '../utils/axiosConfig';
 import './Reservation.css';
 
 const Reservation = () => {
@@ -40,17 +40,15 @@ const Reservation = () => {
     const fetchData = async () => {
       try {
         const [hotelRes, chambreRes] = await Promise.all([
-          axios.get(`http://localhost:3000/api/hotels/${hotelId}`),
-          axios.get(`http://localhost:3000/api/chambres/${chambreId}`)
+        api.get(`/hotels/${hotelId}`),
+        api.get(`/chambres/${chambreId}`)
         ]);
 
         setHotel(hotelRes.data);
         setChambre(chambreRes.data);
 
         // Récupération des réservations existantes pour cette chambre
-        const resasRes = await axios.get(`http://localhost:3000/api/reservations/chambre/${chambreId}`, {
-          headers: { Authorization: `Bearer ${localStorage.getItem('token')}` }
-        });
+        const resasRes = await api.get(`/reservations/chambre/${chambreId}`);
         setExistingReservations(resasRes.data || []);
 
         // Vérification état initial
@@ -157,11 +155,7 @@ const Reservation = () => {
         date_fin: reservationData.dateFin,
       };
     
-      const resRes = await axios.post(
-        `http://localhost:3000/api/reservations`,
-        payload,
-        { headers: { Authorization: `Bearer ${localStorage.getItem('token')}` } }
-      );
+      const resRes = await api.post(`/reservations`, payload);
 
       // Récupération sécurisée de l'ID (gère plusieurs structures possibles du backend)
       const reservationId = resRes.data._id || resRes.data.reservation?._id || resRes.data.id;
