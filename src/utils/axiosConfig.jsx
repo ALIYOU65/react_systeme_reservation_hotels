@@ -6,7 +6,7 @@ const NORMALIZED_BASE_URL = `${RAW_API_URL.replace(/\/+$/, '').replace(/\/api$/,
 // Création d'une instance Axios
 const api = axios.create({
   baseURL: NORMALIZED_BASE_URL,
-  timeout: 10000, // 10 secondes
+  timeout: 60000, // 10 secondes
 });
 
 // Intercepteur pour ajouter le token automatiquement
