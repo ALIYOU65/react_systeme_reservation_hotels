@@ -4,6 +4,10 @@ import { useAuth } from '../utils/auth';
 import api from '../utils/axiosConfig';
 import styles from './DashboardAdmin.module.css';
 
+const BACKEND_URL = (import.meta.env.VITE_API_URL || 'http://localhost:3000/api')
+  .replace(/\/+$/, '')
+  .replace(/\/api$/, '');
+
 const DashboardAdmin = () => {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
@@ -221,8 +225,13 @@ const DashboardAdmin = () => {
                       <button className={`${styles.carouselBtn} ${styles.prev}`} onClick={() => updateCarouselIndex(hotel._id, 'prev')}>‹</button>
                       <div className={styles.carouselImages} style={{ transform: `translateX(-${idx * 100}%)` }}>
                         {images.map((img, i) => (
-                          <img key={i} src={img.url.startsWith('http') ? img.url : `http://localhost:3000${img.url}`} alt="" className={styles.carouselImage} />
-                        ))}
+                       <img
+                       key={i}
+                       src={img.url.startsWith('http') ? img.url : `${BACKEND_URL}${img.url}`}
+                       alt=""
+                       className={styles.carouselImage}
+                      />
+                      ))}
                       </div>
                       <button className={`${styles.carouselBtn} ${styles.next}`} onClick={() => updateCarouselIndex(hotel._id, 'next')}>›</button>
                     </div>
@@ -264,8 +273,13 @@ const DashboardAdmin = () => {
                     <button className={`${styles.carouselBtn} ${styles.prev}`} onClick={() => updateCarouselIndex(hotel._id, 'prev', true)}>‹</button>
                     <div className={styles.carouselImages} style={{ transform: `translateX(-${idx * 100}%)` }}>
                       {images.map((img, i) => (
-                        <img key={i} src={img.url.startsWith('http') ? img.url : `http://localhost:3000${img.url}`} alt="" className={styles.carouselImage} />
-                      ))}
+                      <img
+                       key={i}
+                       src={img.url.startsWith('http') ? img.url : `${BACKEND_URL}${img.url}`}
+                       alt=""
+                       className={styles.carouselImage}
+                      />
+                    ))}
                     </div>
                     <button className={`${styles.carouselBtn} ${styles.next}`} onClick={() => updateCarouselIndex(hotel._id, 'next', true)}>›</button>
                   </div>

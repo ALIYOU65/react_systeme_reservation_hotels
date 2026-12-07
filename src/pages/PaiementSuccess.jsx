@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useSearchParams, useNavigate } from 'react-router-dom';
-import axios from 'axios';
+import api from '../utils/axiosConfig';
 
 const PaiementSuccess = () => {
   const [searchParams] = useSearchParams();
@@ -21,10 +21,7 @@ const PaiementSuccess = () => {
     const verifierPaiement = async () => {
       try {
         const token = localStorage.getItem('token');
-        const response = await axios.get(
-          `http://localhost:3000/api/reservations/${reservationId}/payment-status`,
-          { headers: { Authorization: `Bearer ${token}` } }
-        );
+        const response = await api.get(`/reservations/${reservationId}/payment-status`);
 
         const status = response.data.payment_status;
 

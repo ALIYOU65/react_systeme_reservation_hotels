@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import axios from 'axios';
+import api from '../utils/axiosConfig';
 
 const Paiement = () => {
   // Récupère le paramètre de l'URL (prend reservationId ou id pour éviter tout problème de nommage)
@@ -23,11 +23,7 @@ const Paiement = () => {
         setLoading(true);
         const token = localStorage.getItem('token');
 
-        const response = await axios.post(
-          `http://localhost:3000/api/reservations/${reservationId}/payment`,
-          {},
-          { headers: { Authorization: `Bearer ${token}` } }
-        );
+        const response = await api.post(`/reservations/${reservationId}/payment`, {});
 
         const redirectUrl = response.data.checkoutUrl || response.data.url;
 

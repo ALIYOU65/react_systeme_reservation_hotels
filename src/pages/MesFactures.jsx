@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import axios from 'axios';
+import api from '../utils/axiosConfig';
 import './MesFactures.css';  
 
 const MesFactures = () => {
@@ -17,9 +17,7 @@ const MesFactures = () => {
     }
     const fetchFactures = async () => {
       try {
-        const res = await axios.get('http://localhost:3000/api/reservations/factures', {
-          headers: { Authorization: `Bearer ${token}` }
-        });
+        const res = await api.get('/reservations/factures');
         setFactures(res.data.factures || []);
         setLoading(false);
       } catch (err) {

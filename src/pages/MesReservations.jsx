@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import axios from 'axios';
+import api from '../utils/axiosConfig';
 import './MesReservations.css'; 
 
 const MesReservations = () => {
@@ -23,9 +23,7 @@ const MesReservations = () => {
     }
     const fetchReservations = async () => {
       try {
-        const res = await axios.get('http://localhost:3000/api/reservations', {
-          headers: { Authorization: `Bearer ${token}` }
-        });
+        const res = await api.get('/reservations');
         
         const resasArray = res.data.reservations || [];
         setReservations(resasArray);
