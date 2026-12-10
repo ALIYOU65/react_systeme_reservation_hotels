@@ -121,14 +121,22 @@ const DashboardAdmin = () => {
     setLoading(false);
   };
 
-  const handleSuspendUser = async (userId) => {
-    if (!window.confirm('Suspendre cet utilisateur ?')) return;
+  const handleSuspendUser = async (targetUser) => {
+    const isSuspended = Boolean(targetUser.suspended);
+    const confirmMsg = isSuspended
+      ? `Réactiver ${targetUser.prenom} ${targetUser.nom} ?`
+      : `Suspendre ${targetUser.prenom} ${targetUser.nom} ?`;
+
+    if (!window.confirm(confirmMsg)) return;
+
     setLoading(true);
     try {
-      await api.put(`/users/${userId}/suspend`);
-      alert('Utilisateur suspendu !');
+      const res = await api.put(`/users/${targetUser._id}/suspend`);
+      alert(res.data?.message || (isSuspended ? 'Utilisateur réactivé !' : 'Utilisateur suspendu !'));
       fetchUsers();
-    } catch (err) { handleAuthError(err); }
+    } catch (err) {
+      handleAuthError(err);
+    }
     setLoading(false);
   };
 
@@ -300,13 +308,25 @@ const DashboardAdmin = () => {
         <div className={styles.list}>
           {users.map(u => {
             const editing = editingUserId === u._id;
+            const isSuspended = Boolean(u.suspended);
             return (
               <div key={u._id} className={`${styles.item} ${styles.userItem}`}>
                 <h4>{u.prenom} {u.nom} • {u.email}</h4>
-                <span className={styles.status}>{u.role}</span>
+                <div style={{ display: 'flex', gap: '8px', alignItems: 'center', flexWrap: 'wrap' }}>
+                  <span className={styles.status}>{u.role}</span>
+                  <span className={`${styles.status} ${isSuspended ? styles.orange : styles.green}`}>
+                    {isSuspended ? 'Suspendu' : 'Actif'}
+                  </span>
+                </div>
                 <div className={styles.actions}>
                   {!editing ? (
-                    <button onClick={() => { setEditingUserId(u._id); setNewRole(u.role); }} className={styles.validateBtn}>Changer rôle</button>
+                    <button
+                      onClick={() => { setEditingUserId(u._id); setNewRole(u.role); }}
+                      disabled={loading}
+                      className={styles.validateBtn}
+                    >
+                      Changer rôle
+                    </button>
                   ) : (
                     <>
                       <select value={newRole} onChange={e => setNewRole(e.target.value)}>
@@ -314,11 +334,17 @@ const DashboardAdmin = () => {
                         <option value="PERSONNEL">Personnel</option>
                         <option value="MODERATEUR">Modérateur</option>
                       </select>
-                      <button onClick={() => handleRoleChange(u._id)} className={styles.approveBtn}>OK</button>
-                      <button onClick={() => setEditingUserId(null)} className={styles.rejectBtn}>Annuler</button>
+                      <button onClick={() => handleRoleChange(u._id)} disabled={loading} className={styles.approveBtn}>OK</button>
+                      <button onClick={() => setEditingUserId(null)} disabled={loading} className={styles.rejectBtn}>Annuler</button>
                     </>
                   )}
-                  <button onClick={() => handleSuspendUser(u._id)} className={styles.rejectBtn}>Suspendre</button>
+                  <button
+                    onClick={() => handleSuspendUser(u)}
+                    disabled={loading}
+                    className={isSuspended ? styles.approveBtn : styles.rejectBtn}
+                  >
+                    {isSuspended ? 'Réactiver' : 'Suspendre'}
+                  </button>
                 </div>
               </div>
             );
