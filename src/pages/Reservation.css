@@ -84,14 +84,17 @@ html, body, #root {
 
 .search-box input[type="date"],
 .reservation-box input[type="date"] {
-  padding-right: 3rem !important;
+  padding-left: 0.7rem !important;
+  padding-right: 2rem !important;
+  font-size: 0.9rem !important;
 }
 
 .search-box input[type="date"]::-webkit-calendar-picker-indicator,
 .reservation-box input[type="date"]::-webkit-calendar-picker-indicator {
-  padding-left: 6px;
-  transform: translateX(2px);
-  opacity: 0.95;
+  margin-left: 0;
+  padding: 0;
+  transform: none;
+  opacity: 0.9;
   cursor: pointer;
 }
 
@@ -119,12 +122,13 @@ html, body, #root {
 }
 
 .reservation-box {
-  background: transparent !important; 
+  background: transparent !important;
   border-radius: 12px;
   padding: 2rem;
-  max-width: 600px;
+  max-width: 680px;
   width: 100%;
-  box-shadow: none !important; 
+  box-sizing: border-box;
+  box-shadow: none !important;
 }
 
 .reservation-box h2 {
@@ -142,8 +146,8 @@ html, body, #root {
 
 .row-dates-chambre {
   display: grid;
-  grid-template-columns: 1fr 1fr 1.15fr;
-  gap: 1rem;
+  grid-template-columns: 1.15fr 1.15fr 1.1fr;
+  gap: 0.9rem;
 }
 
 .row-nom-prenom {
