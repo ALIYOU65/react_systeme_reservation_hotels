@@ -248,29 +248,14 @@ const Reservation = () => {
                   />
                 </div>
                 <div className="input-group">
-                  <label>Chambre</label>
-                  <div
-                    className="input-chambre-wrapper"
-                    ref={chambreWrapperRef}
-                    tabIndex={0}
-                    onKeyDown={handleChambreKey}
-                    onClick={handleWrapperClick}
-                    role="combobox"
-                    aria-label="Sélectionner la chambre"
-                  >
-                    <input
-                      type="text"
-                      value={displayedChambreValue}
-                      readOnly
-                      className="input-fixed"
-                    />
-                    <span
-                      className="dropdown-indicator"
-                      onClick={handleIndicatorClick}
-                      title="Changer de chambre"
-                    ></span>
-                  </div>
-                </div>
+                <label>Chambre</label>
+                <input
+                type="text"
+                value={chambre?.type_chambre || ''}
+                readOnly
+                className="input-fixed"
+              />
+             </div>
               </div>
 
               <div className="row-nom-prenom">
