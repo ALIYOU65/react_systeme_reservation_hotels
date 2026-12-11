@@ -26,10 +26,17 @@ const Reservation = () => {
   const [success, setSuccess] = useState(false);
 
   const chambresDisponibles = [
-    'Chambre Simple',
-    'Chambre Double',
-    'Suite De Luxe',
-  ];
+  'Chambre Simple',
+  'Chambre Double',
+  'Suite De Luxe',
+ ];
+  const formatChambreLabel = (typeChambre) => {
+  if (!typeChambre) return '';
+  const match = chambresDisponibles.find(
+  (item) => item.toLowerCase() === typeChambre.trim().toLowerCase()
+  );
+  return match || typeChambre;
+  };
 
   const [indexChambre, setIndexChambre] = useState(0);
   const chambreWrapperRef = useRef(null);
@@ -251,11 +258,11 @@ const Reservation = () => {
                 <label>Chambre</label>
                 <input
                 type="text"
-                value={chambre?.type_chambre || ''}
+                value={formatChambreLabel(chambre?.type_chambre)}
                 readOnly
-                className="input-fixed"
-              />
-             </div>
+                 className="input-fixed"
+               />
+              </div>
               </div>
 
               <div className="row-nom-prenom">

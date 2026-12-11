@@ -142,7 +142,7 @@ html, body, #root {
 
 .row-dates-chambre {
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-columns: 1fr 1fr 1.15fr;
   gap: 1rem;
 }
 
@@ -152,11 +152,22 @@ html, body, #root {
   gap: 1rem;
 }
 
+.input-group {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
 .input-group input {
-  padding: 0.75rem 1rem;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 0.75rem 0.85rem;
   border-radius: 8px;
   border: 1px solid #D1D5DB;
   background: white;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.95rem;
 }
 
 .input-chambre-wrapper {
@@ -178,12 +189,10 @@ html, body, #root {
 }
 
 .input-fixed {
-  border: none;
-  background: transparent;
-  padding: 0.75rem 1rem;
-  width: 100%;
+  background: #F3F4F6 !important;
+  color: var(--color-text-dark);
+  font-weight: 500;
   cursor: default;
-  pointer-events: none;
 }
 
 .dropdown-indicator {
