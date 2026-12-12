@@ -14,6 +14,7 @@ const DashboardAdmin = () => {
   const token = localStorage.getItem('token');
 
   const [allHotels, setAllHotels] = useState([]);
+  const [pendingHotels, setPendingHotels] = useState([]);
   const [users, setUsers] = useState([]);
   const [avis, setAvis] = useState([]);
   const [currentPage, setCurrentPage] = useState(1);
@@ -49,7 +50,9 @@ const DashboardAdmin = () => {
     if (!token) return;
     try {
       const res = await api.get('/hotels', { headers: { Authorization: `Bearer ${token}` } });
-      setAllHotels(res.data || []);
+      const hotels = res.data || [];
+      setAllHotels(hotels);
+      setPendingHotels(hotels.filter(h => !h.validated));
     } catch (err) {
       handleAuthError(err);
     }
@@ -87,9 +90,7 @@ const DashboardAdmin = () => {
       await api.put(`/hotels/${hotelId}/validate`);
       alert('Hôtel validé !');
       fetchAllHotels();
-    } catch (err) {
-      handleAuthError(err);
-    }
+    } catch (err) { handleAuthError(err); }
     setLoading(false);
   };
 
@@ -100,9 +101,7 @@ const DashboardAdmin = () => {
       await api.put(`/hotels/${hotelId}/reject`);
       alert('Hôtel refusé !');
       fetchAllHotels();
-    } catch (err) {
-      handleAuthError(err);
-    }
+    } catch (err) { handleAuthError(err); }
     setLoading(false);
   };
 
@@ -142,47 +141,58 @@ const DashboardAdmin = () => {
   };
 
   const handleRoleChange = async (userId) => {
-    const targetUser = users.find(u => u._id === userId);
-    if (!targetUser) return;
+  // Recherche de l'utilisateur dans le state local pour afficher son prénom/nom dans la confirmation
+  const user = users.find(u => u._id === userId);
 
-    if (newRole === targetUser.role) {
-      setEditingUserId(null);
-      return;
-    }
+  // Si le rôle sélectionné est identique au rôle actuel → rien à faire, on ferme simplement l'édition
+  if (newRole === user.role) { 
+    setEditingUserId(null); 
+    return; 
+  }
 
-    if (!window.confirm(`Passer ${targetUser.prenom} ${targetUser.nom} en ${newRole} ?`)) {
-      return;
-    }
+  // Confirmation de sécurité avant toute modification de rôle (UX + prévention d'erreur)
+  if (!window.confirm(`Passer ${user.prenom} ${user.nom} en ${newRole} ?`)) {
+    return; // L'utilisateur annule → on sort de la fonction sans rien faire
+  }
 
-    setLoading(true);
-    try {
-      await api.put(
-        `/users/${userId}`,
-        { role: newRole },
-        {
-          headers: { Authorization: `Bearer ${token}` }
-        }
-      );
+  // Indicateur de chargement pendant la requête API (désactive le bouton, montre un spinner, etc.)
+  setLoading(true);
 
-      alert('Rôle mis à jour !');
-      fetchUsers();
-      setEditingUserId(null);
-      setNewRole('CLIENT');
-    } catch (err) {
-      handleAuthError(err);
-    }
-    setLoading(false);
-  };
+  try {
+    // Requête PUT vers le backend pour modifier le rôle de l'utilisateur
+    // Chemin : /users/:id → endpoint dédié à la mise à jour du profil
+    await api.put(
+      `/users/${userId}`,
+      { role: newRole },                              
+      { 
+        headers: { Authorization: `Bearer ${token}` } // Token JWT obligatoire (protégé par middleware protect + admin)
+      }
+    );
 
-  const getAllImages = (photos) => (photos ? photos.flatMap(p => p.images || []) : []);
+    // Feedback positif à l'utilisateur
+    alert('Rôle mis à jour !');
 
-  const isHotelRejected = (h) => h.status === 'rejected';
-  const isHotelValidated = (h) =>
-    !isHotelRejected(h) && (h.status === 'validated' || (!h.status && Boolean(h.validated)));
+    // Rafraîchissement de la liste complète des utilisateurs pour refléter le changement
+    fetchUsers();
 
-  const rejectedHotels = allHotels.filter(isHotelRejected);
-  const validatedHotels = allHotels.filter(isHotelValidated);
-  const pendingHotels = allHotels.filter(h => !isHotelRejected(h) && !isHotelValidated(h));
+    // Fermeture du mode édition
+    setEditingUserId(null);
+
+    // Réinitialisation du select de rôle
+    setNewRole('CLIENT');
+
+  } catch (err) {
+    // Gestion centralisée des erreurs (token expiré, 403, 500, etc.)
+    // handleAuthError affiche un message, déconnecte si nécessaire, etc.
+    handleAuthError(err);
+  }
+
+  // Fin du chargement, dans tous les cas (succès ou erreur)
+  setLoading(false);
+};
+
+  const getAllImages = (photos) => photos ? photos.flatMap(p => p.images || []) : [];
+  const validatedHotels = allHotels.filter(h => h.validated);
 
   const updateCarouselIndex = (hotelId, direction, isValidated = false) => {
     const list = isValidated ? validatedHotels : pendingHotels;
@@ -193,10 +203,9 @@ const DashboardAdmin = () => {
     const setIndex = isValidated ? setValidatedCarouselIndexes : setCarouselIndexes;
     setIndex(prev => ({
       ...prev,
-      [hotelId]:
-        direction === 'next'
-          ? ((prev[hotelId] || 0) + 1) % images.length
-          : ((prev[hotelId] || 0) - 1 + images.length) % images.length
+      [hotelId]: direction === 'next'
+        ? ( (prev[hotelId] || 0) + 1 ) % images.length
+        : ( (prev[hotelId] || 0) - 1 + images.length ) % images.length
     }));
   };
 
@@ -221,43 +230,25 @@ const DashboardAdmin = () => {
                 <div key={hotel._id} className={`${styles.item} ${styles.pending}`}>
                   {images.length > 0 && (
                     <div className={styles.carouselContainer}>
-                      <button
-                        className={`${styles.carouselBtn} ${styles.prev}`}
-                        onClick={() => updateCarouselIndex(hotel._id, 'prev')}
-                      >
-                        ‹
-                      </button>
-                      <div
-                        className={styles.carouselImages}
-                        style={{ transform: `translateX(-${idx * 100}%)` }}
-                      >
+                      <button className={`${styles.carouselBtn} ${styles.prev}`} onClick={() => updateCarouselIndex(hotel._id, 'prev')}>‹</button>
+                      <div className={styles.carouselImages} style={{ transform: `translateX(-${idx * 100}%)` }}>
                         {images.map((img, i) => (
-                          <img
-                            key={i}
-                            src={img.url.startsWith('http') ? img.url : `${BACKEND_URL}${img.url}`}
-                            alt=""
-                            className={styles.carouselImage}
-                          />
-                        ))}
+                       <img
+                       key={i}
+                       src={img.url.startsWith('http') ? img.url : `${BACKEND_URL}${img.url}`}
+                       alt=""
+                       className={styles.carouselImage}
+                      />
+                      ))}
                       </div>
-                      <button
-                        className={`${styles.carouselBtn} ${styles.next}`}
-                        onClick={() => updateCarouselIndex(hotel._id, 'next')}
-                      >
-                        ›
-                      </button>
+                      <button className={`${styles.carouselBtn} ${styles.next}`} onClick={() => updateCarouselIndex(hotel._id, 'next')}>›</button>
                     </div>
                   )}
                   <div className={styles.titleRow}>
                     <h4>{hotel.nom}</h4>
                     <div className={styles.stars}>
                       {Array.from({ length: 5 }, (_, i) => (
-                        <span
-                          key={i}
-                          className={`${styles.star} ${i < hotel.etoiles ? styles.filled : ''}`}
-                        >
-                          ★
-                        </span>
+                        <span key={i} className={`${styles.star} ${i < hotel.etoiles ? styles.filled : ''}`}>★</span>
                       ))}
                     </div>
                   </div>
@@ -266,20 +257,8 @@ const DashboardAdmin = () => {
                   <p className={styles.price}>À partir de {hotel.prix}€ / nuit</p>
                   <span className={`${styles.status} ${styles.orange}`}>En attente</span>
                   <div className={styles.actions}>
-                    <button
-                      onClick={() => handleValidateHotel(hotel._id)}
-                      disabled={loading}
-                      className={styles.validateBtn}
-                    >
-                      Valider
-                    </button>
-                    <button
-                      onClick={() => handleRejectHotel(hotel._id)}
-                      disabled={loading}
-                      className={styles.rejectBtn}
-                    >
-                      Rejeter
-                    </button>
+                    <button onClick={() => handleValidateHotel(hotel._id)} disabled={loading} className={styles.validateBtn}>Valider</button>
+                    <button onClick={() => handleRejectHotel(hotel._id)} disabled={loading} className={styles.rejectBtn}>Rejeter</button>
                   </div>
                 </div>
               );
@@ -299,67 +278,27 @@ const DashboardAdmin = () => {
               <div key={hotel._id} className={`${styles.item} ${styles.validated}`}>
                 {images.length > 0 && (
                   <div className={styles.carouselContainer}>
-                    <button
-                      className={`${styles.carouselBtn} ${styles.prev}`}
-                      onClick={() => updateCarouselIndex(hotel._id, 'prev', true)}
-                    >
-                      ‹
-                    </button>
-                    <div
-                      className={styles.carouselImages}
-                      style={{ transform: `translateX(-${idx * 100}%)` }}
-                    >
+                    <button className={`${styles.carouselBtn} ${styles.prev}`} onClick={() => updateCarouselIndex(hotel._id, 'prev', true)}>‹</button>
+                    <div className={styles.carouselImages} style={{ transform: `translateX(-${idx * 100}%)` }}>
                       {images.map((img, i) => (
-                        <img
-                          key={i}
-                          src={img.url.startsWith('http') ? img.url : `${BACKEND_URL}${img.url}`}
-                          alt=""
-                          className={styles.carouselImage}
-                        />
-                      ))}
+                      <img
+                       key={i}
+                       src={img.url.startsWith('http') ? img.url : `${BACKEND_URL}${img.url}`}
+                       alt=""
+                       className={styles.carouselImage}
+                      />
+                    ))}
                     </div>
-                    <button
-                      className={`${styles.carouselBtn} ${styles.next}`}
-                      onClick={() => updateCarouselIndex(hotel._id, 'next', true)}
-                    >
-                      ›
-                    </button>
+                    <button className={`${styles.carouselBtn} ${styles.next}`} onClick={() => updateCarouselIndex(hotel._id, 'next', true)}>›</button>
                   </div>
                 )}
-                <h4>
-                  {hotel.nom} ★{hotel.etoiles}
-                </h4>
-                <p>{hotel.description?.substring(0, 100)}...</p>
-                <p>
-                  {hotel.adresse} • {hotel.prix}€/nuit
-                </p>
+                <h4>{hotel.nom} ★{hotel.etoiles}</h4>
+                <p>{hotel.description.substring(0, 100)}...</p>
+                <p>{hotel.adresse} • {hotel.prix}€/nuit</p>
                 <span className={`${styles.status} ${styles.green}`}>Validé</span>
               </div>
             );
           })}
-        </div>
-      </div>
-
-      {/* Hôtels rejetés */}
-      <div className={styles.section}>
-        <h2>Hôtels Rejetés ({rejectedHotels.length})</h2>
-        <div className={styles.list}>
-          {rejectedHotels.length === 0 ? (
-            <p className={styles.noData}>Aucun hôtel rejeté</p>
-          ) : (
-            rejectedHotels.map(hotel => (
-              <div key={hotel._id} className={`${styles.item} ${styles.rejected}`}>
-                <h4>
-                  {hotel.nom} ★{hotel.etoiles}
-                </h4>
-                <p>{hotel.description?.substring(0, 100)}...</p>
-                <p>
-                  {hotel.adresse} • {hotel.prix}€/nuit
-                </p>
-                <span className={`${styles.status} ${styles.red}`}>Rejeté</span>
-              </div>
-            ))
-          )}
         </div>
       </div>
 
@@ -372,9 +311,7 @@ const DashboardAdmin = () => {
             const isSuspended = Boolean(u.suspended);
             return (
               <div key={u._id} className={`${styles.item} ${styles.userItem}`}>
-                <h4>
-                  {u.prenom} {u.nom} • {u.email}
-                </h4>
+                <h4>{u.prenom} {u.nom} • {u.email}</h4>
                 <div style={{ display: 'flex', gap: '8px', alignItems: 'center', flexWrap: 'wrap' }}>
                   <span className={styles.status}>{u.role}</span>
                   <span className={`${styles.status} ${isSuspended ? styles.orange : styles.green}`}>
@@ -384,10 +321,7 @@ const DashboardAdmin = () => {
                 <div className={styles.actions}>
                   {!editing ? (
                     <button
-                      onClick={() => {
-                        setEditingUserId(u._id);
-                        setNewRole(u.role);
-                      }}
+                      onClick={() => { setEditingUserId(u._id); setNewRole(u.role); }}
                       disabled={loading}
                       className={styles.validateBtn}
                     >
@@ -400,20 +334,8 @@ const DashboardAdmin = () => {
                         <option value="PERSONNEL">Personnel</option>
                         <option value="MODERATEUR">Modérateur</option>
                       </select>
-                      <button
-                        onClick={() => handleRoleChange(u._id)}
-                        disabled={loading}
-                        className={styles.approveBtn}
-                      >
-                        OK
-                      </button>
-                      <button
-                        onClick={() => setEditingUserId(null)}
-                        disabled={loading}
-                        className={styles.rejectBtn}
-                      >
-                        Annuler
-                      </button>
+                      <button onClick={() => handleRoleChange(u._id)} disabled={loading} className={styles.approveBtn}>OK</button>
+                      <button onClick={() => setEditingUserId(null)} disabled={loading} className={styles.rejectBtn}>Annuler</button>
                     </>
                   )}
                   <button
@@ -452,31 +374,13 @@ const DashboardAdmin = () => {
                 {avis.map(a => (
                   <tr key={a._id}>
                     <td>{a.hotel?.nom || 'Inconnu'}</td>
-                    <td>
-                      {a.user
-                        ? `${a.user.prenom || ''} ${a.user.nom || ''}`.trim() || a.user.email
-                        : 'Supprimé'}
-                    </td>
-                    <td>
-                      <strong>{a.note}/5</strong>
-                    </td>
+                    <td>{a.user ? `${a.user.prenom || ''} ${a.user.nom || ''}`.trim() || a.user.email : 'Supprimé'}</td>
+                    <td><strong>{a.note}/5</strong></td>
                     <td>{a.commentaire}</td>
                     <td>{new Date(a.createdAt).toLocaleDateString('fr-FR')}</td>
                     <td className={styles.actions}>
-                      <button
-                        onClick={() => handleModerateAvis(a._id, 'approve')}
-                        disabled={loading}
-                        className={styles.approveBtn}
-                      >
-                        Approuver
-                      </button>
-                      <button
-                        onClick={() => handleModerateAvis(a._id, 'reject')}
-                        disabled={loading}
-                        className={styles.rejectBtn}
-                      >
-                        Rejeter
-                      </button>
+                      <button onClick={() => handleModerateAvis(a._id, 'approve')} disabled={loading} className={styles.approveBtn}>Approuver</button>
+                      <button onClick={() => handleModerateAvis(a._id, 'reject')} disabled={loading} className={styles.rejectBtn}>Rejeter</button>
                     </td>
                   </tr>
                 ))}
@@ -492,6 +396,7 @@ const DashboardAdmin = () => {
 };
 
 export default DashboardAdmin;
+
 
 
 
