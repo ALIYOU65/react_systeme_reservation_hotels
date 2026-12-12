@@ -52,7 +52,7 @@ const DashboardAdmin = () => {
       const res = await api.get('/hotels', { headers: { Authorization: `Bearer ${token}` } });
       const hotels = res.data || [];
       setAllHotels(hotels);
-      setPendingHotels(hotels.filter(h => !h.validated));
+      setPendingHotels(hotels.filter(h => (h.status ? h.status === 'pending' : !h.validated)));
     } catch (err) {
       handleAuthError(err);
     }
@@ -192,7 +192,8 @@ const DashboardAdmin = () => {
 };
 
   const getAllImages = (photos) => photos ? photos.flatMap(p => p.images || []) : [];
-  const validatedHotels = allHotels.filter(h => h.validated);
+ const validatedHotels = allHotels.filter(h => h.status === 'validated' || (!h.status && h.validated));
+ const rejectedHotels = allHotels.filter(h => h.status === 'rejected');
 
   const updateCarouselIndex = (hotelId, direction, isValidated = false) => {
     const list = isValidated ? validatedHotels : pendingHotels;
@@ -300,6 +301,25 @@ const DashboardAdmin = () => {
             );
           })}
         </div>
+      </div>
+
+      {/* Hôtels rejetés */}
+     <div className={styles.section}>
+    <h2>Hôtels Rejetés ({rejectedHotels.length})</h2>
+    <div className={styles.list}>
+    {rejectedHotels.length === 0 ? (
+      <p className={styles.noData}>Aucun hôtel rejeté</p>
+    ) : (
+      rejectedHotels.map(hotel => (
+        <div key={hotel._id} className={`${styles.item} ${styles.rejected}`}>
+          <h4>{hotel.nom} ★{hotel.etoiles}</h4>
+          <p>{hotel.description?.substring(0, 100)}...</p>
+          <p>{hotel.adresse} • {hotel.prix}€/nuit</p>
+          <span className={`${styles.status} ${styles.red}`}>Rejeté</span>
+        </div>
+      ))
+      )}
+      </div>
       </div>
 
       {/* Gestion utilisateurs */}

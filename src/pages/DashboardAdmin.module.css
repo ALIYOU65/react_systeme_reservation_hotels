@@ -40,6 +40,9 @@
 .item.validated {
   border-left: 4px solid #10B981;
 }
+.item.rejected {
+  border-left: 4px solid #EF4444;
+}
 .item.userItem {
   border-left: 4px solid #1E3A8A;
 }
@@ -104,6 +107,9 @@
 }
 .status.green {
   background: #10B981;
+}
+.status.red {
+  background: #EF4444;
 }
 .actions {
   display: flex;
