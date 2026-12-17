@@ -428,16 +428,33 @@ const DashboardPersonnel = () => {
             const currentIndex = carouselIndexes[hotel._id] || 0;
             return (
               <div
-                key={hotel._id}
-                className={`${styles.item} ${hotel.validated ? styles.validated : styles.pending}`}
-              >
-                <div className={styles.statusWrapper}>
-                  <span
-                    className={`${styles.status} ${hotel.validated ? styles.green : styles.orange}`}
-                  >
-                    {hotel.validated ? 'Valide' : 'En attente de validation'}
-                  </span>
-                </div>
+               key={hotel._id}
+               className={`${styles.item} ${
+               hotel.validated
+               ? styles.validated
+               : hotel.rejected
+               ? styles.rejected
+               : styles.pending
+          }`}
+            >
+            <div className={styles.statusWrapper}>
+            <span
+            className={`${styles.status} ${
+           hotel.validated
+          ? styles.green
+          : hotel.rejected
+          ? styles.red
+          : styles.orange
+          }`}
+           >
+           {hotel.validated
+           ? 'Valide'
+           : hotel.rejected
+          ? 'Validation refusée'
+          : 'En attente de validation'}
+           </span>
+           </div>
+
                 {allImages.length > 0 && (
                   <div className={styles.carouselContainer}>
                     <div className={styles.carousel}>

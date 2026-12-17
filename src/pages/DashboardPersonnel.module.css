@@ -93,6 +93,10 @@ body, html, .appWrapper, main {
   border-left: 4px solid #10B981; 
 }
 
+.item.rejected { 
+  border-left: 4px solid #EF4444; 
+}
+
 /* STATUS */
 .statusWrapper {
   position: absolute;
@@ -425,4 +429,8 @@ body, html, .appWrapper, main {
 .navigationLinks {
   margin-bottom: 20px;
   text-align: center;
+}
+
+.item.rejected {
+  border-left: 4px solid #EF4444;
 }
