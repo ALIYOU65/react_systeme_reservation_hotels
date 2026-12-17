@@ -52,7 +52,8 @@ const DashboardAdmin = () => {
       const res = await api.get('/hotels', { headers: { Authorization: `Bearer ${token}` } });
       const hotels = res.data || [];
       setAllHotels(hotels);
-      setPendingHotels(hotels.filter(h => !h.validated));
+      setAllHotels(hotels);
+      setPendingHotels(hotels.filter((h) => !h.validated && !h.rejected));
     } catch (err) {
       handleAuthError(err);
     }
