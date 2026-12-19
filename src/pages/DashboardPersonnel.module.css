@@ -7,20 +7,24 @@
   font-family: 'Poppins', sans-serif;
   color: #1F2937;
   box-sizing: border-box;
+  width: 100%;
+  overflow-x: hidden;
 }
 
 /* Assurer transparence partout */
 body, html, .appWrapper, main {
   background: transparent !important;
+  overflow-x: hidden;
 }
 
 /* SECTIONS */
 .section {
-  background: transparent; 
+  background: transparent;
   padding: 2rem;
   border-radius: 12px;
   box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
   margin-bottom: 2rem;
+  box-sizing: border-box;
 }
 
 .section h2 {
@@ -44,11 +48,14 @@ body, html, .appWrapper, main {
   border: 1px solid #D1D5DB;
   border-radius: 6px;
   font-size: 1rem;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
-.form textarea { 
-  min-height: 80px; 
-  resize: vertical; 
+.form textarea {
+  min-height: 80px;
+  resize: vertical;
 }
 
 .form button {
@@ -61,6 +68,7 @@ body, html, .appWrapper, main {
   cursor: pointer;
   width: 100%;
   margin-top: 0.5rem;
+  box-sizing: border-box;
 }
 
 .form button:disabled {
@@ -75,7 +83,7 @@ body, html, .appWrapper, main {
 }
 
 .item {
-  background: #D9D9D9; 
+  background: #D9D9D9;
   border: 1px solid #E5E7EB;
   border-radius: 8px;
   padding: 1.5rem;
@@ -83,18 +91,20 @@ body, html, .appWrapper, main {
   flex-direction: column;
   gap: 0.75rem;
   position: relative;
+  box-sizing: border-box;
+  min-width: 0;
 }
 
-.item.pending { 
-  border-left: 4px solid #F59E0B; 
+.item.pending {
+  border-left: 4px solid #F59E0B;
 }
 
-.item.validated { 
-  border-left: 4px solid #10B981; 
+.item.validated {
+  border-left: 4px solid #10B981;
 }
 
-.item.rejected { 
-  border-left: 4px solid #EF4444; 
+.item.rejected {
+  border-left: 4px solid #EF4444;
 }
 
 /* STATUS */
@@ -114,96 +124,100 @@ body, html, .appWrapper, main {
   color: white;
 }
 
-.status.green { 
+.status.green {
   background: #10B981; /* Vert pour Libre */
 }
 
-.status.red { 
-  background: #EF4444; /* Rouge pour Occupée */
+.status.red {
+  background: #EF4444; /* Rouge pour Occupée / Refusée */
 }
 
-.status.orange { 
-  background: #F59E0B; 
+.status.orange {
+  background: #F59E0B;
 }
 
-.status.yellow { 
-  background: #F59E0B; 
+.status.yellow {
+  background: #F59E0B;
 }
 
 /* TITRES ET ÉTOILES */
 .titleRow {
   display: flex;
   align-items: center;
-  justify-content: flex-start; 
+  justify-content: flex-start;
+  flex-wrap: wrap;
   gap: 0.5rem;
   margin-bottom: 0.5rem;
 }
 
-.titleRow .stars { 
-  margin: 0; 
-  flex: 0; 
+.titleRow .stars {
+  margin: 0;
+  flex: 0;
 }
 
-.titleRow .hotelName { 
-  flex: 0; 
-  text-align: left; 
-  font-size: 1.1rem; 
-  color: #000; 
-  font-weight: bold; 
+.titleRow .hotelName {
+  flex: 0 1 auto;
+  text-align: left;
+  font-size: 1.1rem;
+  color: #000;
+  font-weight: bold;
+  overflow-wrap: anywhere;
 }
 
-.titleRow.chambreTitle h4 { 
-  text-align: left; 
-  font-size: 1.25rem; 
+.titleRow.chambreTitle h4 {
+  text-align: left;
+  font-size: 1.25rem;
 }
 
 .chamberRight h4 {
   text-align: center;
 }
 
-.stars { 
-  display: flex; 
-  gap: 2px; 
+.stars {
+  display: flex;
+  gap: 2px;
 }
 
-.star { 
-  font-size: 16px; 
-  color: #ddd; 
+.star {
+  font-size: 16px;
+  color: #ddd;
 }
 
-.star.filled { 
-  color: #ffd700; 
+.star.filled {
+  color: #ffd700;
 }
 
 /* DESCRIPTION / ADRESSE / PRIX */
-.description { 
-  color: #374151; 
-  font-size: 0.95rem; 
-  margin: 0; 
-  line-height: 1.4; 
+.description {
+  color: #374151;
+  font-size: 0.95rem;
+  margin: 0;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
 }
 
-.address { 
-  color: #6B7280; 
-  font-size: 0.9rem; 
-  font-style: italic; 
-  margin: 0; 
+.address {
+  color: #6B7280;
+  font-size: 0.9rem;
+  font-style: italic;
+  margin: 0;
+  overflow-wrap: anywhere;
 }
 
-.price { 
-  color: #3B82F6; 
-  font-size: 1rem; 
-  font-weight: 500; 
-  margin: 0; 
-  white-space: nowrap; 
+.price {
+  color: #3B82F6;
+  font-size: 1rem;
+  font-weight: 500;
+  margin: 0;
+  white-space: nowrap;
 }
 
-.pricePrefix { 
-  color: #000; 
+.pricePrefix {
+  color: #000;
 }
 
-.priceValue { 
-  color: #4530FF; 
+.priceValue {
+  color: #4530FF;
 }
 
 .chamberPrice, .chamberStatus {
@@ -222,39 +236,40 @@ body, html, .appWrapper, main {
 }
 
 /* ACTIONS */
-.actions { 
-  display: flex; 
-  gap: 0.5rem; 
-  align-self: flex-end; 
-  margin-top: auto; 
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-self: flex-end;
+  margin-top: auto;
 }
 
-.actions button { 
-  padding: 0.5rem 1rem; 
-  border: none; 
-  border-radius: 4px; 
-  cursor: pointer; 
-  font-size: 0.875rem; 
+.actions button {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.875rem;
 }
 
-.actions button:first-child { 
-  background: #1E3A8A; 
-  color: white; 
+.actions button:first-child {
+  background: #1E3A8A;
+  color: white;
 }
 
-.actions .delete { 
-  background: #EF4444; 
-  color: white; 
+.actions .delete {
+  background: #EF4444;
+  color: white;
 }
 
 /* CAROUSEL HÔTEL */
 .item .carouselContainer {
   position: relative;
   width: 100%;
-  height: 300px; 
+  height: 300px;
   overflow: hidden;
-  margin: 0; 
-  padding: 0; 
+  margin: 0;
+  padding: 0;
   border-radius: 8px;
 }
 
@@ -282,7 +297,7 @@ body, html, .appWrapper, main {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  background: rgba(0,0,0,0.7);
+  background: rgba(0, 0, 0, 0.7);
   color: white;
   border: none;
   font-size: 20px;
@@ -297,16 +312,16 @@ body, html, .appWrapper, main {
   padding: 0;
 }
 
-.carouselBtn:hover { 
-  background: rgba(0,0,0,0.9); 
+.carouselBtn:hover {
+  background: rgba(0, 0, 0, 0.9);
 }
 
-.carouselBtn.prev { 
-  left: 8px; 
+.carouselBtn.prev {
+  left: 8px;
 }
 
-.carouselBtn.next { 
-  right: 8px; 
+.carouselBtn.next {
+  right: 8px;
 }
 
 .carouselDots {
@@ -316,102 +331,93 @@ body, html, .appWrapper, main {
   margin-top: 10px;
 }
 
-.dot { 
-  width: 8px; 
-  height: 8px; 
-  border-radius: 50%; 
-  background: #ddd; 
-  cursor: pointer; 
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ddd;
+  cursor: pointer;
 }
 
-.dot.active { 
-  background: #1E3A8A; 
+.dot.active {
+  background: #1E3A8A;
 }
 
 /* CHAMBRES */
-.chambreItem { 
-  background: #fff; 
+.chambreItem {
+  background: #fff;
 }
 
-.chamberContent { 
-  display: flex; 
-  gap: 1rem; 
-  align-items: flex-start; 
+.chamberContent {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
 }
 
-.chamberLeft { 
-  flex: 0 0 200px; 
+.chamberLeft {
+  flex: 0 0 200px;
 }
 
-.chamberRight { 
-  flex: 2; 
-  display: flex; 
-  flex-direction: column; 
-  gap: 0.5rem; 
+.chamberRight {
+  flex: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 0;
 }
 
-.reserveBtn { 
-  background: #F59E0B; 
-  color: white; 
-  border: none; 
-  padding: 0.75rem 1.5rem; 
-  border-radius: 6px; 
-  font-weight: 600; 
-  cursor: pointer; 
-  align-self: flex-start; 
-  margin-top: 0.5rem; 
+.reserveBtn {
+  background: #F59E0B;
+  color: white;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  align-self: flex-start;
+  margin-top: 0.5rem;
 }
 
-.chambreCarousel { 
-  max-height: 250px; 
-  width: 100%; 
+.chambreCarousel {
+  max-height: 250px;
+  width: 100%;
 }
 
-.chambreCarousel .carousel { 
-  height: 250px; 
+.chambreCarousel .carousel {
+  height: 250px;
 }
 
-.chambreCarousel .carouselImage { 
-  object-fit: cover; 
+.chambreCarousel .carouselImage {
+  object-fit: cover;
 }
 
 /* ERREURS */
-.error { 
-  color: #EF4444; 
-  text-align: center; 
-  padding: 1rem; 
-  background: #FEF2F2; 
-  border-radius: 6px; 
-  margin: 1rem 0; 
+.error {
+  color: #EF4444;
+  text-align: center;
+  padding: 1rem;
+  background: #FEF2F2;
+  border-radius: 6px;
+  margin: 1rem 0;
 }
 
-/* RESPONSIVE */
-@media (max-width: 768px) {
-  .carousel { 
-    height: 200px; 
-  }
-  .carouselBtn { 
-    width: 32px; 
-    height: 32px; 
-    font-size: 18px; 
-    padding: 0; 
-    left: 5px; 
-    right: 5px; 
-  }
-  .titleRow { 
-    gap: 0.25rem; 
-  }
-  .titleRow .hotelName { 
-    font-size: 1rem; 
-  }
+/* NAVIGATION LINKS & BOUTONS */
+.navigationLinks {
+  margin-bottom: 20px;
+  text-align: center;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
 }
 
 .btn {
   padding: 10px 20px;
-  margin: 0 10px;
   text-decoration: none;
   border-radius: 4px;
   color: white;
+  display: inline-block;
+  box-sizing: border-box;
 }
 
 .btnPrimary {
@@ -426,11 +432,82 @@ body, html, .appWrapper, main {
   margin-right: 0.5rem;
 }
 
-.navigationLinks {
-  margin-bottom: 20px;
-  text-align: center;
-}
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .dashboardContainer {
+    /* Marge haute adaptée au header mobile déployé */
+    padding: 290px 0.75rem 80px;
+  }
 
-.item.rejected {
-  border-left: 4px solid #EF4444;
+  .section {
+    padding: 1rem;
+    border-radius: 8px;
+  }
+
+  .section h2 {
+    font-size: 1.25rem;
+  }
+
+  .navigationLinks {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .btn,
+  .me2 {
+    margin: 0;
+    width: 100%;
+    text-align: center;
+  }
+
+  .item {
+    padding: 1rem;
+  }
+
+  .item .carouselContainer {
+    height: 210px;
+  }
+
+  .carousel {
+    height: 200px;
+  }
+
+  .carouselBtn {
+    width: 32px;
+    height: 32px;
+    font-size: 18px;
+    padding: 0;
+  }
+
+  .carouselBtn.prev {
+    left: 6px;
+    right: auto;
+  }
+
+  .carouselBtn.next {
+    right: 6px;
+    left: auto;
+  }
+
+  .chamberContent {
+    flex-direction: column;
+  }
+
+  .chamberLeft {
+    flex: none;
+    width: 100%;
+  }
+
+  .titleRow {
+    gap: 0.25rem;
+  }
+
+  .titleRow .hotelName {
+    font-size: 1rem;
+  }
+
+  .actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
 }
