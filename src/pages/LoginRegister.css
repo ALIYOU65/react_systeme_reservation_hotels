@@ -139,20 +139,43 @@ body {
   font-family: var(--font-secondary);
 }
 
-/* Responsive Design */
+/* Responsive Design - Tablettes et mobiles */
+@media (max-width: 768px) {
+  body {
+    overflow-x: hidden;
+  }
+
+  .login-register-container {
+    width: calc(100% - 24px);
+    max-width: 420px;
+    margin: 240px auto 32px auto;
+    padding: 18px 16px;
+    box-sizing: border-box;
+  }
+}
+
+/* Responsive Design - Petits téléphones */
 @media (max-width: 480px) {
   .login-register-container {
-    max-width: 90%;
-    margin: 100px auto 30px auto; 
-    padding: 15px;
+    width: calc(100% - 20px);
+    max-width: none;
+    margin: 250px auto 24px auto;
+    padding: 16px 14px;
+    border-radius: 6px;
   }
 
   .login-register-container h2 {
-    font-size: 1.3rem;
+    font-size: 1.25rem;
   }
 
   .login-register-container .form-input,
   .login-register-container .btn-submit {
-    font-size: 0.95rem;
+    font-size: 1rem;
+    padding: 12px 10px;
+  }
+
+  .toggle-text {
+    font-size: 0.85rem;
+    line-height: 1.4;
   }
 }
