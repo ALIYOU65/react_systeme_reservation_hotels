@@ -90,7 +90,7 @@ const FormulairePhotoHotels = ({ onFormSubmit }) => {
       {fichiers.map((fichier, index) => (
         <div key={fichier.id} className="mb-3">
           <label className="form-label">Fichier {index + 1}</label>
-          <div className="d-flex align-items-center">
+         <div className="d-flex flex-wrap align-items-center gap-2">
             <input
               type="file"
               className="form-control me-2"
@@ -215,7 +215,7 @@ const FormulaireModificationPhotoHotels = ({ photo, onFormSubmit }) => {
       {fichiers.map((fichier, index) => (
         <div key={fichier.id} className="mb-3">
           <label className="form-label">Nouveau fichier {index + 1}</label>
-          <div className="d-flex align-items-center">
+          <div className="d-flex flex-wrap align-items-center gap-2">
             <input
               type="file"
               className="form-control me-2"
@@ -377,7 +377,7 @@ export default function PhotosHotels() {
   const onEditer = (photo) => setPhotoAEditer(photo);
 
   return (
-    <div className="container mt-5">
+    <div className="container photos-hotels-page mt-5">
       <h1>Gestion photos hôtels</h1>
       {photoAEditer ? (
         <FormulaireModificationPhotoHotels photo={photoAEditer} onFormSubmit={gererSoumission} />
