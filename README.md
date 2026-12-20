@@ -128,7 +128,7 @@ react_systeme_reservation_hotels/
 ![Dashboard Moderateur](public/images/Dashboard_moderateur-booking.png)
 
 ### 🏨 Dashboard Personnel
-![Dashboard Personnel](public/images/Dashboard-personnel_booking.png)
+![Dashboard Personnel](public/images/Dashboard-personnel-booking.png)
 
 ### 👤 Dashboard client
 ![Dashboard Client](public/images/Dashboard-client_booking.png)
