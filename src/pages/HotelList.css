@@ -289,17 +289,19 @@
 }
 
 /* Pagination */
-.hotels-section .pagination.hotel-pagination {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  width: 100%;
-  max-width: 1200px; /* même largeur max que .hotel-cards */
-  margin: 3rem auto 0;
-  padding: 1.5rem 0 0;
-  box-sizing: border-box;
+.hotels-section > .pagination.hotel-pagination {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  width: 100% !important;
+  max-width: 1200px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  float: none !important;
+  position: static !important;
+  left: auto !important;
+  right: auto !important;
+  transform: none !important;
 }
 
 .hotel-pagination .pagination-btn,
