@@ -329,33 +329,16 @@ const DashboardPersonnel = () => {
   return (
     <div className={styles.dashboardContainer}>
       <h1>Dashboard Personnel</h1>
-      <div className={styles.navigationLinks} style={{ marginBottom: 20, textAlign: 'center' }}>
+      <div className={styles.navigationLinks}>
         <Link
-          to="/photos-hotels"
-          className={`${styles.btn} ${styles.btnPrimary} ${styles.me2}`}
-          style={{
-            padding: '10px 20px',
-            margin: '0 10px',
-            textDecoration: 'none',
-            borderRadius: 4,
-            color: 'white',
-            background: '#007bff',
-          }}
+        to="/photos-hotels"
+       className={`${styles.btn} ${styles.btnPrimary} ${styles.me2}`}
         >
           Gérer les photos des hôtels
         </Link>
         <Link
           to="/photos-chambres"
-          className={`${styles.btn} ${styles.btnSecondary}`}
-          style={{
-            padding: '10px 20px',
-            margin: '0 10px',
-            textDecoration: 'none',
-            borderRadius: 4,
-            color: 'white',
-            background: '#6c757d',
-          }}
-        >
+          className={`${styles.btn} ${styles.btnSecondary}`}>
           Gérer les photos des chambres
         </Link>
       </div>
