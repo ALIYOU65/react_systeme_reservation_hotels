@@ -385,17 +385,31 @@
   }
 
   .search-form {
+    display: flex;
     flex-direction: column;
     align-items: stretch;
+    gap: 0.75rem;
   }
 
+  .input-group,
+  .input-ville-group,
+  .input-date-group,
   .input-prix-group {
-    flex: none !important;
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    min-width: 0 !important;
     max-width: 100% !important;
+    margin: 0;
   }
 
   .date-inputs {
     flex-direction: row;
+    gap: 0.5rem !important;
+  }
+
+  .date-inputs input[type="date"] {
+    min-width: 0 !important;
+    flex: 1 1 0;
   }
 
   .btn-rechercher {
@@ -408,6 +422,7 @@
   .date-inputs {
     flex-direction: column;
   }
+
   .search-box {
     width: 95%;
     padding: 1.5rem;
