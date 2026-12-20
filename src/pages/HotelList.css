@@ -69,9 +69,9 @@
 .search-form {
   display: flex;
   align-items: flex-end;
-  gap: 1.5rem;
-  flex-wrap: wrap;
-  justify-content: center;
+  gap: 1rem;
+  flex-wrap: nowrap;
+  justify-content: space-between;
 }
 
 .input-group {
@@ -99,13 +99,13 @@
 }
 
 .input-ville-group {
-  flex: 2.5 !important;
-  min-width: 220px !important;
+  flex: 1.6 1 180px !important;
+  min-width: 160px !important;
 }
 
 .input-date-group {
-  flex: 3 !important;
-  min-width: 300px !important;
+  flex: 2.2 1 260px !important;
+  min-width: 240px !important;
 }
 
 .date-inputs {
@@ -115,11 +115,7 @@
 }
 
 .date-inputs input[type="date"] {
-  min-width: 138px !important;
-  width: 100% !important;
-  padding: 0.5rem 0.1rem 0.5rem 0.4rem !important;
-  font-size: 0.82rem !important;
-  box-sizing: border-box;
+  min-width: 120px !important;
 }
 
 .date-inputs input[type="date"]::-webkit-calendar-picker-indicator {
@@ -130,22 +126,15 @@
 }
 
 .input-prix-group {
-  flex: 0 0 135px !important;
-  min-width: 125px !important;
-  max-width: 150px !important;
+  flex: 0 0 120px !important;
+  min-width: 110px !important;
+  max-width: 135px !important;
 }
 
 .btn-rechercher {
-  background-color: var(--color-primary);
-  color: white;
-  padding: 0 1.2rem !important;
-  height: 48px;
-  border-radius: 10px;
-  font-weight: 600;
-  font-size: 1.05rem;
-  border: none;
-  cursor: pointer;
-  align-self: flex-end;
+  flex: 0 0 auto;
+  padding: 0 1.25rem !important;
+  white-space: nowrap;
 }
 
 .btn-rechercher:hover {
