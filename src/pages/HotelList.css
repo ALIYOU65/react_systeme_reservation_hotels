@@ -289,13 +289,13 @@
 }
 
 /* Pagination */
-.hotel-pagination {
-  display: flex !important;
+.hotels-section .pagination.hotel-pagination {
+  display: flex;
   justify-content: center;
   align-items: center;
   flex-wrap: wrap;
   gap: 0.5rem;
-  margin: 3rem auto 0 !important;
+  margin: 3rem auto 0;
   padding: 1.5rem 0;
   position: relative;
   z-index: 20;
@@ -304,6 +304,7 @@
   max-width: 100%;
   box-sizing: border-box;
 }
+
 
 .hotel-pagination .pagination-btn,
 .hotel-pagination .page-number-btn {
