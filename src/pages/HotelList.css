@@ -149,6 +149,9 @@
 
 /* Section Hôtels */
 .hotels-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   padding: 4rem 2rem 8rem 2rem;
   text-align: center;
   background: #d9d9d9;
@@ -290,16 +293,22 @@
 
 /* Pagination */
 .hotels-section .pagination.hotel-pagination {
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
   flex-wrap: wrap;
   gap: 0.5rem;
-  width: 100%;
-  max-width: 1200px; /* même largeur max que .hotel-cards */
-  margin: 3rem auto 0;
-  padding: 1.5rem 0 0;
+  width: fit-content;
+  max-width: 100%;
+  margin-top: 3.5rem !important;
+  margin-bottom: 1rem !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding: 0.75rem 1rem !important;
   box-sizing: border-box;
+  position: static !important;
+  transform: none !important;
+  float: none !important;
 }
 
 .hotel-pagination .pagination-btn,
