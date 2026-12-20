@@ -292,14 +292,17 @@
 .hotel-pagination {
   display: flex !important;
   justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
   gap: 0.5rem;
-  margin: 3rem auto 0;
+  margin: 3rem auto 0 !important;
   padding: 1.5rem 0;
   position: relative;
   z-index: 20;
   background-color: transparent;
-  width: auto;
-  min-width: 300px;
+  width: fit-content;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
 .hotel-pagination .pagination-btn,
