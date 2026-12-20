@@ -255,25 +255,40 @@ html, body, #root {
 
 /* RESPONSIVE */
 @media (max-width: 768px) {
+  .hero {
+    padding: 18rem 1rem 7.5rem 1rem;
+  }
+
+  .hero h1 {
+    font-size: 1.65rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .search-box-wrapper {
+    margin-top: -60px;
+    padding: 0 0.75rem;
+    box-sizing: border-box;
+  }
+
+  .search-box {
+    width: 100%;
+    padding: 1.25rem 1rem;
+    box-sizing: border-box;
+  }
+
   .row-dates-chambre,
   .row-nom-prenom {
     grid-template-columns: 1fr;
   }
+
   .reservation-box {
-    padding: 1.5rem;
+    padding: 1.25rem 0.75rem;
+  }
+
+  .btn-rechercher,
+  .btn-confirmer {
+    width: 100%;
+    max-width: none;
   }
 }
-
-/* Force le contenu à ne jamais être sous le footer */
-.reservation-container {
-  padding-bottom: 100px; 
-  box-sizing: border-box;
-}
-
-.reservation-section {
-  background: transparent !important;
-}
-
-
-
-
