@@ -295,16 +295,12 @@
   align-items: center;
   flex-wrap: wrap;
   gap: 0.5rem;
+  width: 100%;
+  max-width: 1200px; /* même largeur max que .hotel-cards */
   margin: 3rem auto 0;
-  padding: 1.5rem 0;
-  position: relative;
-  z-index: 20;
-  background-color: transparent;
-  width: fit-content;
-  max-width: 100%;
+  padding: 1.5rem 0 0;
   box-sizing: border-box;
 }
-
 
 .hotel-pagination .pagination-btn,
 .hotel-pagination .page-number-btn {
