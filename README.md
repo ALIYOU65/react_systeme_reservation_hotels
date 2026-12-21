@@ -74,16 +74,55 @@ Le projet a été développé dans le cadre du dispositif PASSE de ma formation 
 ### 🟢 Backend (Node.js)
 ```bash
 node_systeme_reservation_hotels/
-├── controllers/          # hotel, chambre, reservation, user, payment...
+├── config/
+│   └── cloudinary.js
+├── controllers/
+│   ├── chambre.controller.js
+│   ├── chambrephoto.controller.js
+│   ├── hotel.controller.js
+│   ├── payment.controller.js
+│   ├── photo.controller.js
+│   ├── reservation.controller.js
+│   └── user.controller.js
 ├── db/
+│   └── db.js
 ├── factures/
-├── middlewares/          # auth, roles, multer, upload
-├── models/               # hotel, chambre, reservation, user, avis...
-├── routes/               # hotel, chambre, reservation, user, avis...
+├── middlewares/
+│   ├── authMiddleware.js
+│   ├── multer.js
+│   ├── rolesMiddleware.js
+│   └── uploadMiddleware.js
+├── models/
+│   ├── avis.model.js
+│   ├── chambre.model.js
+│   ├── chambrePhoto.model.js
+│   ├── hotel.model.js
+│   ├── photo.model.js
+│   ├── reservation.model.js
+│   └── user.model.js
+├── routes/
+│   ├── avis.route.js
+│   ├── chambre.route.js
+│   ├── chambrephoto.route.js
+│   ├── hotel.route.js
+│   ├── photo.route.js
+│   ├── reservation.route.js
+│   └── user.route.js
 ├── uploads/
-├── utils/                # syncChambreEtat.js
+│   ├── chambres/
+│   └── hotels/
+├── utils/
+│   └── syncChambreEtat.js
 ├── validations/
+│   ├── chambre.validation.js
+│   ├── chambrephoto.validation.js
+│   ├── hotel.validation.js
+│   ├── photo.validation.js
+│   ├── reservation.validation.js
+│   └── user.validation.js
 ├── .env
+├── .gitignore
+├── package-lock.json
 ├── package.json
 ├── server.js
 └── testStripe.js
@@ -95,15 +134,57 @@ node_systeme_reservation_hotels/
 react_systeme_reservation_hotels/
 ├── public/
 │   ├── images/
-│   └── _redirects
+│   ├── _redirects
+│   └── vite.svg
 ├── src/
 │   ├── assets/
-│   ├── components/       # Header, Footer
-│   ├── pages/            # Accueil, HotelList, HotelDetail, Dashboard...
-│   ├── utils/            # auth.jsx, axiosConfig.jsx
+│   │   └── react.svg
+│   ├── components/
+│   │   ├── Footer.css
+│   │   ├── Footer.jsx
+│   │   ├── Header.css
+│   │   └── Header.jsx
+│   ├── pages/
+│   │   ├── Accueil.css
+│   │   ├── Accueil.jsx
+│   │   ├── DashboardAdmin.jsx
+│   │   ├── DashboardAdmin.module.css
+│   │   ├── DashboardClient.jsx
+│   │   ├── DashboardClient.module.css
+│   │   ├── DashboardPersonnel.jsx
+│   │   ├── DashboardPersonnel.module.css
+│   │   ├── HotelDetail.jsx
+│   │   ├── HotelDetail.module.css
+│   │   ├── HotelList.css
+│   │   ├── HotelList.jsx
+│   │   ├── LoginRegister.css
+│   │   ├── LoginRegister.jsx
+│   │   ├── MesFactures.css
+│   │   ├── MesFactures.jsx
+│   │   ├── MesReservations.css
+│   │   ├── MesReservations.jsx
+│   │   ├── Paiement.css
+│   │   ├── Paiement.jsx
+│   │   ├── PaiementSuccess.jsx
+│   │   ├── PhotosChambres.css
+│   │   ├── PhotosChambres.jsx
+│   │   ├── PhotosHotels.css
+│   │   ├── PhotosHotels.jsx
+│   │   ├── Reservation.css
+│   │   └── Reservation.jsx
+│   ├── utils/
+│   │   ├── auth.jsx
+│   │   └── axiosConfig.jsx
+│   ├── App.css
 │   ├── App.jsx
+│   ├── index.css
+│   ├── index.jsx
 │   └── main.jsx
+├── .env
+├── .gitignore
+├── eslint.config.js
 ├── index.html
+├── package-lock.json
 ├── package.json
 ├── README.md
 └── vite.config.js
