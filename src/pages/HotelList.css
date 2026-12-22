@@ -375,9 +375,25 @@
 }
 
 @media (max-width: 768px) {
-  .hero {
-    /* Dégage "Trouvez et Réservez Votre Séjour Parfait" sous le header mobile */
-    padding: 17rem 1rem 8rem 1rem;
+    .hero {
+    padding: 6.5rem 1rem 5.5rem 1rem;
+  }
+
+  .hotel-pagination {
+    display: flex;
+    flex-wrap: nowrap; /* garde tout sur une seule ligne */
+    justify-content: center;
+    align-items: center;
+    gap: 0.35rem;
+    width: 100%;
+  }
+
+  .hotel-pagination .pagination-btn,
+  .hotel-pagination .page-number-btn {
+    white-space: nowrap;
+    padding: 0.45rem 0.65rem;
+    font-size: 0.875rem;
+    flex-shrink: 0;
   }
 
   .hero h1 {
