@@ -80,39 +80,16 @@ body > *:first-child {
 @media (max-width: 768px) {
   .navbar {
     flex-direction: column;
-    gap: 0.4rem;
-    padding: 0.55rem 0.9rem;
+    gap: 1rem;
     text-align: center;
-  }
-
-  .navbar-brand {
-    font-size: 1.2rem;
-    line-height: 1.2;
   }
 
   .nav-links {
     flex-direction: column;
-    gap: 0.35rem;
-  }
-
-  .nav-link {
-    line-height: 1.25;
-    font-size: 0.92rem;
+    gap: 1rem;
   }
 
   .btn-outline-light {
     width: 100%;
-    padding: 0.4rem 0.9rem;
-  }
-
-  .hero {
-    padding-top: 2rem; /* ou margin-top: 0; selon votre CSS actuel */
-    padding-bottom: 3rem;
-  }
-
-  .hero h1,
-  .hero-title {
-    margin-top: 0;
   }
 }
-
