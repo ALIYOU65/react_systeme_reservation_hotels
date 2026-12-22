@@ -83,30 +83,50 @@ body > *:first-child {
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
-    gap: 0.5rem 0.75rem;
-    padding: 0.65rem 1rem;
+    gap: 0.5rem 0.6rem;
+    padding: 0.65rem 0.85rem;
     width: 100%;
-    text-align: left;
+    text-align: center;
   }
 
   .navbar-brand {
-    font-size: 1.15rem;
+    font-size: 1.1rem;
+  }
+
+  .navbar > span,
+  .navbar-user {
+    font-size: 0.8rem;
+    line-height: 1.2;
+    max-width: 55%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .btn-outline-light {
+    width: auto;
+    padding: 0.35rem 0.7rem;
+    font-size: 0.78rem;
+    white-space: nowrap;
+    flex-shrink: 0;
   }
 
   .nav-links {
     order: 3;
     flex-basis: 100%;
+    width: 100%;
+    display: flex;
     flex-direction: row;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 0.5rem 1rem;
-    font-size: 0.9rem;
+    align-items: center;
+    gap: 0.35rem 0.85rem;
+    margin-top: 0.25rem;
   }
 
-  .btn-outline-light {
-    width: auto;
-    padding: 0.4rem 0.85rem;
-    font-size: 0.85rem;
+  .nav-link {
+    font-size: 0.82rem;
+    line-height: 1.3;
     white-space: nowrap;
   }
 }
