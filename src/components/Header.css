@@ -104,5 +104,15 @@ body > *:first-child {
     width: 100%;
     padding: 0.4rem 0.9rem;
   }
+
+  .hero {
+    padding-top: 2rem; /* ou margin-top: 0; selon votre CSS actuel */
+    padding-bottom: 3rem;
+  }
+
+  .hero h1,
+  .hero-title {
+    margin-top: 0;
+  }
 }
 
