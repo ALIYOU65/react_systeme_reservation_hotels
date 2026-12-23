@@ -52,7 +52,6 @@ const DashboardAdmin = () => {
       const res = await api.get('/hotels', { headers: { Authorization: `Bearer ${token}` } });
       const hotels = res.data || [];
       setAllHotels(hotels);
-      setAllHotels(hotels);
       setPendingHotels(hotels.filter((h) => !h.validated && !h.rejected));
     } catch (err) {
       handleAuthError(err);
@@ -105,6 +104,24 @@ const DashboardAdmin = () => {
     } catch (err) { handleAuthError(err); }
     setLoading(false);
   };
+
+    const handleDeleteHotel = async (hotelId, hotelName) => {
+    if (!window.confirm(`Supprimer définitivement l'hôtel "${hotelName}" ? Cette action est irréversible.`)) {
+      return;
+    }
+    setLoading(true);
+    try {
+      await api.delete(`/hotels/${hotelId}`, {
+        headers: { Authorization: `Bearer ${token}` }
+      });
+      alert('Hôtel supprimé !');
+      fetchAllHotels();
+    } catch (err) {
+      handleAuthError(err);
+    }
+    setLoading(false);
+  };
+
 
   const handleModerateAvis = async (avisId, action) => {
     if (!window.confirm(`${action === 'approve' ? 'Approuver' : 'Rejeter'} cet avis ?`)) return;
@@ -297,6 +314,15 @@ const DashboardAdmin = () => {
                 <p>{hotel.description.substring(0, 100)}...</p>
                 <p>{hotel.adresse} • {hotel.prix}€/nuit</p>
                 <span className={`${styles.status} ${styles.green}`}>Validé</span>
+                <div className={styles.actions}>
+                  <button
+                    onClick={() => handleDeleteHotel(hotel._id, hotel.nom)}
+                    disabled={loading}
+                    className={styles.rejectBtn}
+                  >
+                    Supprimer
+                  </button>
+                </div>
               </div>
             );
           })}
