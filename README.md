@@ -206,7 +206,7 @@ react_systeme_reservation_hotels/
 ![Inscription Connexion](public/images/Inscription-connexion_booking.png)
 
 ### 🛡️ Dashboard Modérateur
-![Dashboard Moderateur](public/images/Dashboard_moderateur-booking.png)
+![Dashboard Moderateur](public/images/Dashboard_Moderateur_Booking.png)
 
 ### 🏨 Dashboard Personnel
 ![Dashboard Personnel](public/images/Dashboard-personnel-booking.png)
